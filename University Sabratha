@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تسجيل حضور ورشة</title>
+
+<style>
+body {
+    font-family: "Tahoma", Arial;
+    background: linear-gradient(to right, #e3f2fd, #ffffff);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+h1 {
+    color: #0d47a1;
+    margin-bottom: 5px;
+}
+
+h2 {
+    color: #1565c0;
+    margin: 10px 0;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.highlight {
+    color: #0d47a1;
+    font-weight: bold;
+}
+
+.section {
+    margin-top: 20px;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+button {
+    background: #0d47a1;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #1565c0;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #555;
+}
+
+.success {
+    color: green;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>جامعة صبراتة</h1>
+<p>كلية علوم التربية البدنية والتأهيل الحركي – الجميل</p>
+
+<h2>ورشة عمل</h2>
+
+<p class="highlight">
+رحلة داخل الكتف<br>
+أساسيات | كيف يعمل؟ | وكيف يُعالج؟
+</p>
+
+<p>أفهم كتفك… عالج حركتك</p>
+
+<div class="section">
+<p><strong>تحت إشراف:</strong><br>
+د. مفيدة راشد – د. ميلود المريمي</p>
+
+<p><strong>بإشراف عام من العميد:</strong><br>
+د. إبراهيم الشعباني</p>
+
+<p><strong>تقديم:</strong><br>
+منة الله المريمي<br>
+ريان بركة<br>
+رشا جاب الله<br>
+أبرار أسعود</p>
+</div>
+
+<hr>
+
+<div class="section">
+<h3>سجل حضورك</h3>
+
+<input type="text" id="name" placeholder="الاسم">
+<input type="text" id="class" placeholder="الفصل">
+
+<button onclick="register()">تسجيل</button>
+
+<p id="msg" class="success"></p>
+</div>
+
+<div class="section">
+<p><strong>الزمان:</strong> 11:00 صباحًا</p>
+<p><strong>التاريخ:</strong> مايو 2026</p>
+<p><strong>المكان:</strong> صالة الألعاب الرياضية</p>
+</div>
+
+<div class="section">
+<p class="highlight">تذكروا دائمًا: المعرفة بداية التغيير</p>
+
+<p>دفعة: طريق الشفاء</p>
+<p>رئيس القسم العلمي: د. مفيدة المختار راشد</p>
+</div>
+
+<div class="footer">
+<p>حقوق التصميم: منة الله المريمي</p>
+<p>معًا من أجل الابتكار</p>
+</div>
+
+</div>
+
+<script>
+function register() {
+    let name = document.getElementById("name").value;
+    let className = document.getElementById("class").value;
+
+    if(name === "" || className === "") {
+        alert("يرجى تعبئة جميع البيانات");
+    } else {
+        document.getElementById("msg").innerText = "تم تسجيل حضورك بنجاح ✅";
+    }
+}
+</script>
+
+</body>
+</html>
+
+function register() {
+    let name = document.getElementById("name").value.trim();
+    let className = document.getElementById("class").value.trim();
+    let msg = document.getElementById("msg");
+
+    if(name === "" || className === "") {
+        msg.innerText = "يرجى تعبئة كل البيانات";
+        msg.style.color = "red";
+        return;
+    }
+
+    fetch("PUT_YOUR_LINK_HERE", {
+        method: "POST",
+        body: JSON.stringify({
+            name: name,
+            class: className
+        })
+    })
+    .then(res => res.text())
+    .then(data => {
+        if(data === "OK") {
+            msg.innerText = "✅ تم التسجيل بنجاح";
+            msg.style.color = "green";
+        }
+        else if(data === "EXISTS") {
+            msg.innerText = "⚠️ هذا الاسم مسجل مسبقًا";
+            msg.style.color = "red";
+        }
+        else if(data === "FULL") {
+            msg.innerText = "❌ تم اكتمال العدد (80)";
+            msg.style.color = "red";
+        }
+    });
+}
